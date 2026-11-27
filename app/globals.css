@@ -11,8 +11,8 @@
   --blue: #7aa2f7;
   --green: #9ece6a;
   --line: rgba(86, 95, 137, 0.55);
-  --sans: var(--font-sans), "Segoe UI", sans-serif;
-  --mono: var(--font-mono), ui-monospace, monospace;
+  --sans: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
   --status-h: 34px;
 }
 
