@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { projects } from "@/lib/profile";
 
 const SAMPLE_VIDEO_ID = "onkwDegVeo8";
@@ -152,8 +152,15 @@ export function Projects() {
       player.mute();
       player.pauseVideo();
     });
-    document.getElementById("proyectos")?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
+
+  useLayoutEffect(() => {
+    if (expandedIndex === null) return;
+    const section = document.getElementById("proyectos");
+    if (!section) return;
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    section.scrollIntoView({ behavior, block: "start" });
+  }, [expandedIndex]);
 
   function backToProjects() {
     expandedRef.current = null;
@@ -204,6 +211,7 @@ export function Projects() {
             key={project.title}
             hidden={expandedIndex !== null && expandedIndex !== index}
           >
+          <p className="index">{String(index + 1).padStart(2, "0")}</p>
           <article
             className={`panel project${expandedIndex === index ? " is-expanded" : ""}`}
           >
@@ -212,7 +220,6 @@ export function Projects() {
             </div>
             <h3>{project.title}</h3>
             <div className="project-curtain">
-              <p className="index">{String(index + 1).padStart(2, "0")}</p>
               <p>{project.description}</p>
               <ul className="badges">
                 {project.stack.map((item) => (
@@ -285,7 +292,7 @@ export function Projects() {
             </div>
           </article>
           <a className="project-repo" href={project.repo} target="_blank" rel="noreferrer">
-            Repositorio
+            Ver Repositorio
           </a>
           </div>
         ))}
