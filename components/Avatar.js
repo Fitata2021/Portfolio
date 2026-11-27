@@ -26,7 +26,7 @@ export function Avatar() {
       {srcOk ? (
         <img className="avatar" src={profile.avatar} alt={`Foto de ${profile.name}`} />
       ) : (
-        <div className="avatar-fallback" role="img" aria-label="Iniciales CDF. Coloca tu foto en public/avatar.png">
+        <div className="avatar-fallback" role="img" aria-label="Iniciales CF. Coloca tu foto en public/avatar.png">
           {profile.initials}
         </div>
       )}

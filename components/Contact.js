@@ -1,12 +1,17 @@
 import { profile } from "@/lib/profile";
 import { ContactForm } from "@/components/ContactForm";
+import { MailButton } from "@/components/mail";
+
+function shortUrl(url) {
+  const parsed = new URL(url);
+  return `${parsed.host.replace(/^www\./, "")}${parsed.pathname.replace(/\/$/, "")}`;
+}
 
 export function Contact() {
   return (
     <section className="section" id="contacto" aria-labelledby="titulo-contacto">
       <div className="section-head">
         <h2 id="titulo-contacto">Contacto</h2>
-        <span className="file-tag">contact.tsx</span>
       </div>
       <div className="contact">
         <div className="panel">
@@ -18,15 +23,56 @@ export function Contact() {
             Escríbeme si necesitas arquitectura de agentes, automatización sobre sistemas que ya
             están en producción, o una revisión de cumplimiento y costo en AWS.
           </p>
+          <dl className="contact-details">
+            <div>
+              <dt>Correo</dt>
+              <dd>
+                <MailButton email={profile.email}>{profile.email}</MailButton>
+              </dd>
+            </div>
+            <div>
+              <dt>Celular</dt>
+              <dd>
+                <a href={`tel:${profile.phone.replace(/\s/g, "")}`}>{profile.phone}</a>
+              </dd>
+            </div>
+            <div>
+              <dt>GitHub</dt>
+              <dd>
+                <a href={profile.github} target="_blank" rel="noreferrer">
+                  {shortUrl(profile.github)}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>LinkedIn</dt>
+              <dd>
+                <a href={profile.linkedin} target="_blank" rel="noreferrer">
+                  {shortUrl(profile.linkedin)}
+                </a>
+              </dd>
+            </div>
+          </dl>
           <div className="actions">
-            <a className="btn btn-ghost" href={profile.github || "#contacto"}>
+            <a
+              className="btn btn-ghost"
+              href={profile.github || "#contacto"}
+              {...(profile.github ? { target: "_blank", rel: "noreferrer" } : {})}
+            >
               GitHub
             </a>
-            <a className="btn btn-ghost" href={profile.linkedin || "#contacto"}>
+            <a
+              className="btn btn-ghost"
+              href={profile.linkedin || "#contacto"}
+              {...(profile.linkedin ? { target: "_blank", rel: "noreferrer" } : {})}
+            >
               LinkedIn
             </a>
-            <a className="btn btn-cyan" href={profile.email ? `mailto:${profile.email}` : "#contacto"}>
+            <MailButton className="btn btn-cyan" email={profile.email}>
               Email
+            </MailButton>
+            <a className="btn btn-ghost" href={profile.whatsapp} target="_blank" rel="noreferrer">
+              WhatsApp
             </a>
           </div>
         </div>

@@ -5,7 +5,6 @@ export function Experience() {
     <section className="section" id="experiencia" aria-labelledby="titulo-experiencia">
       <div className="section-head">
         <h2 id="titulo-experiencia">Experiencia profesional</h2>
-        <span className="file-tag">experience.log</span>
       </div>
       <ol className="timeline">
         {experience.map((job) => (

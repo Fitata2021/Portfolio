@@ -1,6 +1,6 @@
 import { profile } from "@/lib/profile";
 import { Avatar } from "@/components/Avatar";
-import { CodeWindow } from "@/components/CodeWindow";
+import { MailButton } from "@/components/mail";
 
 function hrefOrContact(url) {
   return url || "#contacto";
@@ -9,9 +9,8 @@ function hrefOrContact(url) {
 export function Hero() {
   return (
     <section className="hero" id="inicio" aria-labelledby="nombre">
+      <Avatar />
       <div>
-        <Avatar />
-        <p className="kicker">// portfolio.tsx</p>
         <h1 id="nombre">{profile.name}</h1>
         <p className="role">{profile.role}</p>
         <p className="tagline">{profile.tagline}</p>
@@ -22,18 +21,25 @@ export function Hero() {
           <a className="btn btn-cyan" href="#proyectos">
             Ver Proyectos
           </a>
-          <a className="btn btn-ghost" href={hrefOrContact(profile.github)}>
+          <a
+            className="btn btn-ghost"
+            href={hrefOrContact(profile.github)}
+            {...(profile.github ? { target: "_blank", rel: "noreferrer" } : {})}
+          >
             GitHub
           </a>
-          <a className="btn btn-ghost" href={hrefOrContact(profile.linkedin)}>
+          <a
+            className="btn btn-ghost"
+            href={hrefOrContact(profile.linkedin)}
+            {...(profile.linkedin ? { target: "_blank", rel: "noreferrer" } : {})}
+          >
             LinkedIn
           </a>
-          <a className="btn btn-ghost" href={profile.email ? `mailto:${profile.email}` : "#contacto"}>
+          <MailButton className="btn btn-ghost" email={profile.email}>
             Email
-          </a>
+          </MailButton>
         </div>
       </div>
-      <CodeWindow />
     </section>
   );
 }

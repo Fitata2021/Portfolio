@@ -15,9 +15,9 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata = {
-  title: "Cristian Daniel Fitata — AI Agent Architect",
+  title: "Cristian Fitata — AI Agent Architect",
   description:
-    "Portafolio de Cristian Daniel Fitata. Arquitectura de agentes conversacionales, automatización enterprise, AWS y telefonía IP.",
+    "Portafolio de Cristian Fitata. Arquitectura de agentes conversacionales, automatización enterprise, AWS y telefonía IP.",
 };
 
 export default function RootLayout({ children }) {

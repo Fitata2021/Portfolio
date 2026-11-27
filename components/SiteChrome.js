@@ -81,7 +81,6 @@ export function SiteChrome({ children }) {
         ))}
       </nav>
       <nav className={`explorer${open ? " is-open" : ""}`} id="explorer" aria-label="Secciones">
-        <p className="explorer-label">EXPLORER</p>
         {nav.map((item) => (
           <a
             key={item.id}
@@ -90,21 +89,19 @@ export function SiteChrome({ children }) {
             onClick={close}
           >
             {item.label}
-            <small>{item.file}</small>
           </a>
         ))}
         <a href="/cv" aria-current={onCv ? "page" : undefined} onClick={close}>
           Currículum
-          <small>cv.md</small>
         </a>
       </nav>
       <div className="editor">
         <div className="tabs">
-          <div className="tablist" role="navigation" aria-label="Archivos abiertos">
-            {(onCv ? [{ id: "cv", label: "Currículum", file: "cv.md" }] : nav).map((item) =>
+          <div className="tablist" role="navigation" aria-label="Secciones">
+            {(onCv ? [{ id: "cv", label: "Currículum" }] : nav).map((item) =>
               onCv ? (
                 <a key={item.id} href="/cv" aria-current="page">
-                  {item.file}
+                  {item.label}
                 </a>
               ) : (
                 <a
@@ -113,7 +110,7 @@ export function SiteChrome({ children }) {
                   aria-current={current === item.id ? "true" : undefined}
                   onClick={close}
                 >
-                  {item.file}
+                  {item.label}
                 </a>
               )
             )}
@@ -135,7 +132,7 @@ export function SiteChrome({ children }) {
           <span className="dot" aria-hidden="true" />
           <span>{profile.availability}</span>
         </p>
-        <p>UTF-8 · Tokyo Night · CDF</p>
+        <p>{profile.initials}</p>
       </footer>
     </div>
   );

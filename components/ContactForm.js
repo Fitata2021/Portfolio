@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { profile } from "@/lib/profile";
+import { openMail } from "@/components/mail";
 
 export function ContactForm() {
   const [status, setStatus] = useState("");
@@ -10,7 +11,6 @@ export function ContactForm() {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const nombre = String(data.get("nombre") || "").trim();
-    const correo = String(data.get("correo") || "").trim();
     const mensaje = String(data.get("mensaje") || "").trim();
 
     if (!profile.email) {
@@ -18,10 +18,10 @@ export function ContactForm() {
       return;
     }
 
-    const subject = encodeURIComponent(`Portafolio — ${nombre}`);
-    const body = encodeURIComponent(`Nombre: ${nombre}\nCorreo: ${correo}\n\n${mensaje}`);
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-    setStatus("Se abrió tu aplicación de correo con el mensaje.");
+    const subject = `Portafolio — ${nombre}`;
+    const body = `Nombre: ${nombre}\n\n${mensaje}`;
+    openMail(profile.email, { subject, body });
+    setStatus(`Se preparó el mensaje para ${profile.email}.`);
   }
 
   return (
@@ -29,10 +29,6 @@ export function ContactForm() {
       <label>
         Nombre
         <input name="nombre" type="text" autoComplete="name" required />
-      </label>
-      <label>
-        Correo
-        <input name="correo" type="email" autoComplete="email" required />
       </label>
       <label>
         Mensaje

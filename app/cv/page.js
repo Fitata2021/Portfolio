@@ -1,8 +1,8 @@
 import { PrintButton } from "@/components/PrintButton";
-import { experience, profile, projects, skillGroups } from "@/lib/profile";
+import { education, experience, profile, projects, skillGroups } from "@/lib/profile";
 
 export const metadata = {
-  title: "CV — Cristian Daniel Fitata",
+  title: "CV — Cristian Fitata",
 };
 
 export default function CvPage() {
@@ -10,7 +10,6 @@ export default function CvPage() {
     <main className="sheet cv" id="cv">
       <header>
         <div>
-          <p className="kicker">cv.md</p>
           <h1>{profile.name}</h1>
           <p className="role">{profile.role}</p>
           <p>{profile.tagline}</p>
@@ -29,6 +28,17 @@ export default function CvPage() {
           Arquitectura de agentes conversacionales, automatización enterprise y despliegue en AWS
           con observabilidad, cumplimiento y control de costo.
         </p>
+      </section>
+
+      <section aria-labelledby="cv-formacion">
+        <h2 id="cv-formacion">Formación</h2>
+        <ul>
+          {education.map((item) => (
+            <li key={item.title}>
+              <strong>{item.title}.</strong> {item.school}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section aria-labelledby="cv-experiencia">

@@ -1,4 +1,4 @@
-import { certificates, certificateSlots, compliance } from "@/lib/profile";
+import { certificates, certificateSlots, compliance, education } from "@/lib/profile";
 
 export function Certifications() {
   const slots = certificates.length
@@ -8,8 +8,15 @@ export function Certifications() {
   return (
     <section className="section" id="certificaciones" aria-labelledby="titulo-cert">
       <div className="section-head">
-        <h2 id="titulo-cert">Certificaciones y auditoría</h2>
-        <span className="file-tag">compliance.md</span>
+        <h2 id="titulo-cert">Formación y certificaciones</h2>
+      </div>
+      <div className="education">
+        {education.map((item) => (
+          <article className="panel" key={item.title}>
+            <h3>{item.title}</h3>
+            <p>{item.school}</p>
+          </article>
+        ))}
       </div>
       <div className="certs">
         <div>

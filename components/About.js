@@ -5,7 +5,6 @@ export function About() {
     <section className="section" id="sobre-mi" aria-labelledby="titulo-sobre">
       <div className="section-head">
         <h2 id="titulo-sobre">Sobre mí</h2>
-        <span className="file-tag">about.md</span>
       </div>
       <div className="about-grid">
         <div className="panel">
