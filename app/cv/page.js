@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import { PrintButton } from "@/components/PrintButton";
 import { education, experience, profile, projects, skillGroups } from "@/lib/profile";
 
@@ -5,14 +6,34 @@ export const metadata = {
   title: "CV — Cristian Fitata",
 };
 
-export default function CvPage() {
+function shortUrl(url) {
+  const parsed = new URL(url);
+  return `${parsed.host.replace(/^www\./, "")}${parsed.pathname.replace(/\/$/, "")}`;
+}
+
+async function portfolioUrl() {
+  const headerList = await headers();
+  const host = headerList.get("x-forwarded-host") ?? headerList.get("host");
+  if (!host) return "/";
+  const proto = headerList.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
+  return `${proto}://${host}/`;
+}
+
+export default async function CvPage() {
+  const site = await portfolioUrl();
+
   return (
     <main className="sheet cv" id="cv">
       <header>
         <div>
-          <h1>{profile.name}</h1>
+          <h1>Cristian Daniel Fitata Garcia</h1>
           <p className="role">{profile.role}</p>
           <p>{profile.tagline}</p>
+          <p>
+            <a href={site} target="_blank" rel="noreferrer">
+              Ver portafolio
+            </a>
+          </p>
         </div>
         <div className="no-print">
           <PrintButton />
@@ -77,6 +98,26 @@ export default function CvPage() {
             {group.items.join(", ")}
           </p>
         ))}
+      </section>
+
+      <section aria-labelledby="cv-contacto">
+        <h2 id="cv-contacto">Contacto</h2>
+        <ul>
+          <li>Correo: {profile.email}</li>
+          <li>Celular: {profile.phone}</li>
+          <li>
+            GitHub:{" "}
+            <a href={profile.github} target="_blank" rel="noreferrer">
+              {shortUrl(profile.github)}
+            </a>
+          </li>
+          <li>
+            LinkedIn:{" "}
+            <a href={profile.linkedin} target="_blank" rel="noreferrer">
+              {shortUrl(profile.linkedin)}
+            </a>
+          </li>
+        </ul>
       </section>
     </main>
   );
