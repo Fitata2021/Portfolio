@@ -4,7 +4,7 @@ export function Skills() {
   return (
     <section className="section" id="especializacion" aria-labelledby="titulo-skills">
       <div className="section-head">
-        <h2 id="titulo-skills">Áreas de especialización</h2>
+        <h2 id="titulo-skills">Áreas de Especialización</h2>
       </div>
       <div className="skills">
         {skillGroups.map((group) => (

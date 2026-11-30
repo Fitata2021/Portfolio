@@ -20,8 +20,7 @@ export function Contact() {
             <span>{profile.availability}</span>
           </p>
           <p>
-            Escríbeme si necesitas arquitectura de agentes, automatización sobre sistemas que ya
-            están en producción, o una revisión de cumplimiento y costo en AWS.
+          Escríbeme si quieres conversar sobre diseño de agentes y sistemas con IA, desarrollo backend o full-stack, automatización de procesos o soluciones en AWS.
           </p>
           <dl className="contact-details">
             <div>

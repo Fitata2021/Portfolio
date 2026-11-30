@@ -202,7 +202,7 @@ export function Projects() {
   return (
     <section className="section" id="proyectos" aria-labelledby="titulo-proyectos">
       <div className="section-head">
-        <h2 id="titulo-proyectos">Proyectos destacados</h2>
+        <h2 id="titulo-proyectos">Proyectos Destacados</h2>
       </div>
       <div className={`projects${expandedIndex !== null ? " is-expanded" : ""}`}>
         {projects.map((project, index) => (

@@ -4,7 +4,7 @@ export function About() {
   return (
     <section className="section" id="sobre-mi" aria-labelledby="titulo-sobre">
       <div className="section-head">
-        <h2 id="titulo-sobre">Sobre mí</h2>
+        <h2 id="titulo-sobre">Sobre   Mí</h2>
       </div>
       <div className="about-grid">
         <div className="panel">
@@ -13,10 +13,11 @@ export function About() {
           ))}
         </div>
         <div className="panel">
-          <p className="kicker">enfoque</p>
-          <p>Arquitectura de agentes, no un chat suelto.</p>
-          <p>Automatización que entra al sistema que ya existe, incluido AS/400.</p>
-          <p>AWS con rastro de auditoría y un ojo en el costo por token.</p>
+          <p className="kicker">Enfoque</p>
+          <p>Detectar fricciones reales y priorizar dónde tiene sentido aplicar IA o automatización.</p>
+          <p>Construir sistemas útiles y mantenibles desde agentes hasta aplicaciones full-stack que se adapten a los flujos existentes.</p>
+          <p>Propender por el equilibrio entre rendimiento, costos y seguridad desde el diseño inicial.</p>
+          <p>Conectar las capacidades de IA con bases, servicios y procesos ya establecidos sin romper lo que funciona.</p>
         </div>
       </div>
     </section>

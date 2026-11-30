@@ -4,7 +4,7 @@ export function Experience() {
   return (
     <section className="section" id="experiencia" aria-labelledby="titulo-experiencia">
       <div className="section-head">
-        <h2 id="titulo-experiencia">Experiencia profesional</h2>
+        <h2 id="titulo-experiencia">Experiencia   Profesional</h2>
       </div>
       <ol className="timeline">
         {experience.map((job) => (

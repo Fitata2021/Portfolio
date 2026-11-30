@@ -8,7 +8,7 @@ export function Certifications() {
   return (
     <section className="section" id="certificaciones" aria-labelledby="titulo-cert">
       <div className="section-head">
-        <h2 id="titulo-cert">Formación y certificaciones</h2>
+        <h2 id="titulo-cert">Formación y Certificaciones</h2>
       </div>
       <div className="education">
         {education.map((item) => (
