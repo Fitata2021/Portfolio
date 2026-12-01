@@ -771,6 +771,7 @@ a.slot:hover {
 .contact {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
+  align-items: start;
   gap: 1rem;
 }
 
@@ -1042,6 +1043,10 @@ pre {
   .projects {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .contact {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 820px) {
@@ -1088,8 +1093,13 @@ pre {
     width: 100%;
   }
 
+  .hero .tagline,
   .hero .actions {
-    justify-content: center;
+    text-align: left;
+  }
+
+  .hero .actions {
+    justify-content: flex-start;
   }
 
   .hero,
