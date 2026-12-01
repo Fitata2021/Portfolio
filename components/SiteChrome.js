@@ -97,6 +97,15 @@ export function SiteChrome({ children }) {
       </nav>
       <div className="editor">
         <div className="tabs">
+          <button
+            className="menu"
+            type="button"
+            aria-expanded={open}
+            aria-controls="explorer"
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? "Cerrar" : "Menú"}
+          </button>
           <div className="tablist" role="navigation" aria-label="Secciones">
             {(onCv ? [{ id: "cv", label: "Currículum" }] : nav).map((item) =>
               onCv ? (
@@ -112,18 +121,9 @@ export function SiteChrome({ children }) {
                 >
                   {item.label}
                 </a>
-              )
-            )}
+            )
+          )}
           </div>
-          <button
-            className="menu"
-            type="button"
-            aria-expanded={open}
-            aria-controls="explorer"
-            onClick={() => setOpen((value) => !value)}
-          >
-            {open ? "Cerrar" : "Menú"}
-          </button>
         </div>
         {children}
       </div>

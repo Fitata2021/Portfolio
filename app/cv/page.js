@@ -1,6 +1,6 @@
 import { headers } from "next/headers";
 import { PrintButton } from "@/components/PrintButton";
-import { education, experience, profile, projects, skillGroups } from "@/lib/profile";
+import { certificates, compliance, education, experience, profile, projects, skillGroups } from "@/lib/profile";
 
 export const metadata = {
   title: "CV — Cristian Fitata",
@@ -57,6 +57,28 @@ export default async function CvPage() {
           {education.map((item) => (
             <li key={item.title}>
               <strong>{item.title}.</strong> {item.school}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="cv-certificados">
+        <h2 id="cv-certificados">Certificaciones</h2>
+        <ul>
+          {compliance.map((item) => (
+            <li key={item.title}>
+              <strong>{item.title}.</strong> {item.text}
+            </li>
+          ))}
+          {certificates.map((item) => (
+            <li key={item.name}>
+              {item.href ? (
+                <a href={item.href} target="_blank" rel="noreferrer">
+                  {item.name}
+                </a>
+              ) : (
+                item.name
+              )}
             </li>
           ))}
         </ul>
