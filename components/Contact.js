@@ -58,6 +58,7 @@ export function Contact() {
               href={profile.github || "#contacto"}
               {...(profile.github ? { target: "_blank", rel: "noreferrer" } : {})}
             >
+              <i className="fa-brands fa-github" aria-hidden="true" />
               GitHub
             </a>
             <a
@@ -65,12 +66,15 @@ export function Contact() {
               href={profile.linkedin || "#contacto"}
               {...(profile.linkedin ? { target: "_blank", rel: "noreferrer" } : {})}
             >
+              <i className="fa-brands fa-linkedin-in" aria-hidden="true" />
               LinkedIn
             </a>
             <MailButton className="btn btn-cyan" email={profile.email}>
+              <i className="fa-regular fa-envelope" aria-hidden="true" />
               Email
             </MailButton>
             <a className="btn btn-ghost" href={profile.whatsapp} target="_blank" rel="noreferrer">
+              <i className="fa-brands fa-whatsapp" aria-hidden="true" />
               WhatsApp
             </a>
           </div>

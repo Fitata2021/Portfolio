@@ -287,6 +287,10 @@ h1 {
   margin-top: 1.25rem;
 }
 
+.fa-envelope {
+  --fa: "\f0e0";
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
@@ -680,16 +684,6 @@ h2 {
   transition: transform 0.55s ease;
 }
 
-.project:hover {
-  background: transparent;
-  border-color: rgba(125, 207, 255, 0.7);
-  backdrop-filter: none;
-}
-
-.project:hover .project-curtain {
-  transform: translateY(-120%);
-}
-
 .project p {
   margin: 0;
 }
@@ -1004,9 +998,7 @@ pre {
     transition: none;
   }
 
-  .btn:hover,
-  .project:hover,
-  .project:hover .project-curtain {
+  .btn:hover {
     transform: none;
   }
 }
