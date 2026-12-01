@@ -715,8 +715,8 @@ h2 {
 
 .certs {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
   gap: 0.85rem;
+  margin-bottom: 0.85rem;
 }
 
 .cert + .cert {
@@ -725,7 +725,8 @@ h2 {
 
 .slots {
   display: grid;
-  gap: 0.6rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
 }
 
 .slot {
@@ -746,9 +747,20 @@ h2 {
   text-decoration: none;
 }
 
+a.slot {
+  color: var(--text);
+  border-style: solid;
+  border-color: var(--line);
+}
+
+a.slot:hover {
+  color: var(--text);
+  border-color: var(--cyan);
+}
+
 .slot img {
-  width: 72px;
-  height: 72px;
+  width: 120px;
+  height: 120px;
   object-fit: contain;
 }
 
@@ -1046,6 +1058,7 @@ pre {
   .projects,
   .education,
   .certs,
+  .slots,
   .contact,
   .cv header {
     grid-template-columns: 1fr;
